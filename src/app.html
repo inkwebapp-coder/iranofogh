@@ -1,0 +1,1110 @@
+<!-- TOAST NOTIFICATION FLYOUTS -->
+<div class="fixed top-5 left-5 z-50 flex flex-col gap-3 pointer-events-none" id="toast-flyouts">
+  @if (successBanner()) {
+    <div class="flex items-center gap-3 bg-emerald-600 text-white rounded-xl shadow-2xl px-5 py-4 min-w-[320px] transition-all duration-300 pointer-events-auto border border-emerald-400/20" id="success-toast">
+      <mat-icon class="text-xl">check_circle</mat-icon>
+      <span class="text-sm font-medium flex-1">{{ successBanner() }}</span>
+      <button (click)="dismissBanners()" class="hover:bg-white/10 p-1 rounded-lg transition-colors cursor-pointer" type="button" aria-label="بستن">
+        <mat-icon class="text-sm">close</mat-icon>
+      </button>
+    </div>
+  }
+  @if (errorMessage()) {
+    <div class="flex items-center gap-3 bg-rose-600 text-white rounded-xl shadow-2xl px-5 py-4 min-w-[320px] transition-all duration-300 pointer-events-auto border border-rose-400/20" id="error-toast">
+      <mat-icon class="text-xl">gpp_maybe</mat-icon>
+      <span class="text-sm font-medium flex-1">{{ errorMessage() }}</span>
+      <button (click)="dismissBanners()" class="hover:bg-white/10 p-1 rounded-lg transition-colors cursor-pointer" type="button" aria-label="بستن">
+        <mat-icon class="text-sm">close</mat-icon>
+      </button>
+    </div>
+  }
+</div>
+
+<!-- MAIN VIEW SELECTOR -->
+@if (showLogin()) {
+  <!-- PERSIAN MODERN LOGIN CANVASES -->
+  <div class="flex min-h-screen items-center justify-center bg-[#f8f9f8] p-4 text-slate-800 font-sans animate-fade-in" dir="rtl" id="login-screen">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-xl relative overflow-hidden" id="login-card">
+      <div class="absolute -top-24 -left-24 size-48 bg-emerald-500/5 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 size-48 bg-teal-500/5 rounded-full blur-3xl"></div>
+      
+      <div class="space-y-4 text-center mb-8" id="login-header">
+        <div class="mx-auto flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg border border-emerald-400/20">
+          <mat-icon class="text-3xl">lock</mat-icon>
+        </div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-slate-800" id="login-title">ورود به پنل مدیریت ایران افق</h2>
+        <p class="text-slate-500 text-xs leading-relaxed">نام کاربری و کلمه عبور پیش‌فرض به همراه سطوح دسترسی را وارد کنید.</p>
+      </div>
+
+      <!-- Live Demo Accounts Info Overlay -->
+      <div class="bg-emerald-50 border border-emerald-200/50 rounded-xl p-3.5 mb-6 text-slate-700 text-[11px] leading-relaxed" id="demo-credentials-tip">
+        <span class="font-bold text-emerald-700 block mb-1">💡 کاربران و دسترسی‌های دمو جهت بررسی کامل:</span>
+        <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+          <div class="bg-white/80 p-1.5 rounded-md border border-emerald-100/40 text-slate-800"><strong>مدیر کل</strong><br>admin / admin123</div>
+          <div class="bg-white/80 p-1.5 rounded-md border border-emerald-100/40 text-slate-800"><strong>محتواکار</strong><br>writer / writer123</div>
+          <div class="bg-white/80 p-1.5 rounded-md border border-emerald-100/40 text-slate-800"><strong>اپراتور</strong><br>operator / operator123</div>
+        </div>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="handleLogin()" class="space-y-5" id="login-form">
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-600 block mr-1" for="username">نام کاربری</label>
+          <div class="relative">
+            <input formControlName="username" id="username" type="text" placeholder="مثال: admin" autocomplete="username"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500/80 focus:ring-1 focus:ring-emerald-500/80" />
+            <mat-icon class="absolute left-3.5 top-3.5 text-slate-400 text-lg">account_circle</mat-icon>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-600 block mr-1" for="password">رمز عبور امنیتی</label>
+          <div class="relative">
+            <input formControlName="password" id="password" type="password" placeholder="مثال: admin123" autocomplete="current-password"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500/80 focus:ring-1 focus:ring-emerald-500/80" />
+            <mat-icon class="absolute left-3.5 top-3.5 text-slate-400 text-lg">vpn_key</mat-icon>
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="submitting() || loginForm.invalid" id="btn-login-submit"
+          class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:from-emerald-800 disabled:to-teal-800 text-white font-semibold rounded-xl py-3.5 shadow-lg shadow-emerald-600/10 transition-all text-sm cursor-pointer border border-emerald-500/20">
+          @if (submitting()) {
+            <span class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+            <span>در حال تأیید اعتبار...</span>
+          } @else {
+            <mat-icon class="text-sm">login</mat-icon>
+            <span>ورود امن به پنل</span>
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+} @else {
+  <!-- CORE WORKSPACE FRAMEWORK -->
+  <div class="flex min-h-screen bg-[#f8f9f8] text-slate-800 font-sans" dir="rtl" id="workspace-container">
+    
+    <!-- SIDEBAR NAVIGATION MENU -->
+    <aside [class.translate-x-0]="sidebarOpen()" [class.translate-x-full]="!sidebarOpen()" id="sidebar-rail"
+      class="fixed inset-y-0 right-0 z-40 flex w-68 flex-col border-l border-slate-200 bg-white transition-transform duration-300 md:static md:translate-x-0">
+      
+      <!-- Logo Branding Header -->
+      <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-5" id="brand-header">
+        <div class="flex items-center gap-3">
+          <div class="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md">
+            <mat-icon>storefront</mat-icon>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-black text-slate-800 hover:text-emerald-600 transition-colors">{{ contentConfig().logoText || 'ایران افق' }}</span>
+            <span class="text-[10px] text-emerald-600 font-bold tracking-wide flex items-center gap-1">
+              <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              {{ roleLabel() }}
+            </span>
+          </div>
+        </div>
+        
+        <!-- Mobile close sidebar button -->
+        <button type="button" (click)="sidebarOpen.set(false)" class="flex md:hidden text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-50" id="btn-close-sidebar">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="flex-1 space-y-1.5 px-3 py-5 overflow-y-auto" id="sidebar-nav">
+        @for (tab of allowedTabs(); track tab.id) {
+          <button type="button" (click)="setTab(tab.id)" [id]="'nav-tab-' + tab.id"
+            [class.bg-emerald-50]="activeTab() === tab.id"
+            [class.text-emerald-700]="activeTab() === tab.id"
+            [class.border-r-2]="activeTab() === tab.id"
+            [class.border-emerald-550]="activeTab() === tab.id"
+            [class.text-slate-600]="activeTab() !== tab.id"
+            class="w-full flex items-center gap-3 px-3.5 py-3 text-xs font-bold rounded-xl text-right transition-all hover:bg-slate-50 hover:text-slate-900 cursor-pointer select-none">
+            <mat-icon class="text-lg">{{ tab.icon }}</mat-icon>
+            <span class="flex-1">{{ tab.label }}</span>
+          </button>
+        }
+      </nav>
+
+      <!-- User footer metadata & Sign-out button -->
+      <div class="border-t border-slate-100 p-4 space-y-2 bg-slate-50/50" id="sidebar-footer">
+        <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-xl bg-white border border-slate-200 shadow-xs" id="user-footer-details">
+          <div class="size-8 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-xs border border-slate-200">
+            {{ session()?.name?.substring(0, 2) || 'مد' }}
+          </div>
+          <div class="flex flex-col flex-1 overflow-hidden">
+            <span class="text-[11px] font-bold text-slate-800 truncate">{{ session()?.name }}</span>
+            <span class="text-[9px] text-slate-400 truncate">شناسه: {{ session()?.username }}</span>
+          </div>
+        </div>
+
+        <button type="button" (click)="handleLogout()" id="btn-logout"
+          class="w-full flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-rose-650 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-all cursor-pointer border border-transparent hover:border-rose-100">
+          <mat-icon class="text-sm">logout</mat-icon>
+          <span>خروج از حساب</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar backdrop overlay (mobile only) -->
+    @if (sidebarOpen()) {
+      <button type="button" aria-label="بستن منو" (click)="sidebarOpen.set(false)" class="fixed inset-0 z-30 bg-black/40 backdrop-blur-xs md:hidden" id="sidebar-backdrop"></button>
+    }
+
+    <!-- WORKSPACE COMPONENT PANEL DISPLAY -->
+    <main class="flex flex-1 flex-col overflow-hidden min-w-0" id="main-panel">
+      
+      <!-- Top header bar -->
+      <header class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/95 px-4 py-4 backdrop-blur-md md:px-6" id="top-bar">
+        <div class="flex items-center gap-3">
+          <button type="button" (click)="sidebarOpen.set(true)" class="flex md:hidden text-slate-500 hover:text-slate-800 p-1 rounded-lg hover:bg-slate-50" id="btn-open-sidebar">
+            <mat-icon>menu</mat-icon>
+          </button>
+          
+          <div class="flex flex-col">
+            <h1 class="text-base font-black text-slate-800" id="active-tab-title">
+              @switch (activeTab()) {
+                @case ('dashboard') { داشبورد اصلی فروشگاه }
+                @case ('products') { مدیریت محصولات کاتالوگ }
+                @case ('orders') { رهگیری و پردازش سفارشات }
+                @case ('content') { ویرایش محتوای پرتال }
+                @case ('users') { مدیریت کارکنان سیستم }
+                @case ('discounts') { جشنواره‌های تخفیف }
+                @case ('settings') { تنظیمات پیکربندی }
+                @case ('reports') { نمودارها و تحلیل کالا }
+              }
+            </h1>
+            <p class="text-[10px] text-slate-400 hidden sm:block">زمان سرور: {{ '۱۴۰۵/۰۴/۰۲' }} | مدیریت کاربران و فروشگاه</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-full px-3 py-1.5 hidden md:flex" id="cloud-database-badge">
+            <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>اتصال ابری امن برقرار است</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Inner Canvas -->
+      <div class="flex-1 overflow-y-auto p-4 md:p-6" id="workspace-canvas">
+        
+        @if (loadingData()) {
+          <div class="flex flex-col items-center justify-center py-24 gap-4" id="loading-spinner">
+            <span class="animate-spin rounded-full h-10 w-10 border-4 border-emerald-500 border-t-transparent"></span>
+            <span class="text-sm text-slate-500">در حال همگام‌سازی داده‌ها با سرور...</span>
+          </div>
+        } @else {
+
+          <!-- 1. DASHBOARD TAB PANEL -->
+          @if (activeTab() === 'dashboard') {
+            <div class="space-y-6" id="panel-dashboard">
+
+              <!-- Rapid Banner Announcement Alert -->
+              @if (contentConfig().announcement) {
+                <div class="flex items-start gap-3 bg-emerald-50 border border-emerald-200/50 rounded-2xl p-4 text-emerald-800 relative overflow-hidden" id="dashboard-announcement">
+                  <div class="absolute inset-y-0 right-0 w-1 bg-emerald-500"></div>
+                  <mat-icon class="text-emerald-600 mt-0.5">campaign</mat-icon>
+                  <div class="flex-1 text-xs">
+                    <span class="font-bold text-emerald-900 block mb-0.5">اعلان عمومی فعال در سایت:</span>
+                    <span>{{ contentConfig().announcement }}</span>
+                  </div>
+                </div>
+              }
+
+              <!-- 4 Dashboard Stats grids -->
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" id="dashboard-stats-grid">
+                
+                <!-- StatCard 1: Total Sales -->
+                <div class="bg-indigo-50 border border-indigo-100/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-indigo-300 transition-all relative overflow-hidden group" id="stat-sales">
+                  <div class="absolute -top-12 -left-12 size-24 bg-indigo-500/5 rounded-full blur-xl group-hover:scale-150 transition-transform"></div>
+                  <div class="space-y-1">
+                    <span class="text-[11px] font-bold text-indigo-700 block">ارزش فروش کل (موفق)</span>
+                    <span class="text-2xl font-black text-slate-800 block">{{ dashboardStats().totalSales.toLocaleString('fa-IR') }}</span>
+                    <span class="text-[10px] text-slate-400 block">ریال ایران</span>
+                  </div>
+                  <div class="size-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shadow-xs">
+                    <mat-icon>monetization_on</mat-icon>
+                  </div>
+                </div>
+
+                <!-- StatCard 2: Total Orders -->
+                <div class="bg-emerald-50 border border-emerald-100/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-emerald-300 transition-all relative overflow-hidden group" id="stat-orders">
+                  <div class="absolute -top-12 -left-12 size-24 bg-emerald-500/5 rounded-full blur-xl group-hover:scale-150 transition-transform"></div>
+                  <div class="space-y-1">
+                    <span class="text-[11px] font-bold text-emerald-700 block">فاکتورهای ثبتی کل</span>
+                    <span class="text-2xl font-black text-slate-800 block">{{ dashboardStats().totalOrders.toLocaleString('fa-IR') }} f</span>
+                    <span class="text-[10px] text-slate-400 block">شامل تمام درگاه‌ها</span>
+                  </div>
+                  <div class="size-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-xs">
+                    <mat-icon>shopping_basket</mat-icon>
+                  </div>
+                </div>
+
+                <!-- StatCard 3: Pending Orders -->
+                <div class="bg-amber-50 border border-amber-100/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-amber-300 transition-all relative overflow-hidden group" id="stat-pending">
+                  <div class="absolute -top-12 -left-12 size-24 bg-amber-500/5 rounded-full blur-xl group-hover:scale-150 transition-transform"></div>
+                  <div class="space-y-1">
+                    <span class="text-[11px] font-bold text-amber-700 block">در انتظار پرداخت / تایید</span>
+                    <span class="text-2xl font-black text-slate-800 block">{{ dashboardStats().pendingOrders.toLocaleString('fa-IR') }} f</span>
+                    <span class="text-[10px] text-amber-600 block font-bold">نیاز به اقدام فوری</span>
+                  </div>
+                  <div class="size-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-xs">
+                    <mat-icon>pending_actions</mat-icon>
+                  </div>
+                </div>
+
+                <!-- StatCard 4: Low inventory products -->
+                <div class="bg-rose-50 border border-rose-100/60 rounded-2xl p-5 flex items-center justify-between shadow-xs hover:border-rose-300 transition-all relative overflow-hidden group" id="stat-stock">
+                  <div class="absolute -top-12 -left-12 size-24 bg-rose-500/5 rounded-full blur-xl group-hover:scale-150 transition-transform"></div>
+                  <div class="space-y-1">
+                    <span class="text-[11px] font-bold text-rose-700 block">کالاهای رو به اتمام</span>
+                    <span class="text-2xl font-black text-rose-650 block">{{ dashboardStats().lowStockCount.toLocaleString('fa-IR') }}</span>
+                    <span class="text-[10px] text-slate-400 block">موجودی زیر ۱۰ عدد</span>
+                  </div>
+                  <div class="size-12 rounded-xl bg-rose-100 text-rose-750 flex items-center justify-center shadow-xs">
+                    <mat-icon>warning_amber</mat-icon>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- High-Fidelity Infographics section -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6" id="dashboard-charts-layout">
+                
+                <!-- Sales progression trend chart -->
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col" id="chart-sales-progress">
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                      <mat-icon class="text-emerald-600">show_chart</mat-icon>
+                      <h3 class="text-sm font-black text-slate-800">روند فروش محصولات (میلیون ریال)</h3>
+                    </div>
+                    <span class="text-[10px] text-slate-500 font-bold bg-slate-100 px-2.5 py-1 rounded-full">به‌روزرسانی: تابستان ۱۴۰۵</span>
+                  </div>
+
+                  <!-- Dynamic SVG drawing custom graph curves -->
+                  <div class="flex-1 min-h-[200px] flex items-end justify-between px-2 pt-6 pb-2" id="svg-analytics-plot">
+                    <svg viewBox="0 0 540 180" class="w-full h-[180px] overflow-visible">
+                      <defs>
+                        <linearGradient id="gradientCurve" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#10b981" stop-opacity="0.25" />
+                          <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                        </linearGradient>
+                      </defs>
+                      
+                      <!-- Grid boundary lines -->
+                      <line x1="30" y1="20" x2="520" y2="20" stroke="#f1f5f9" stroke-dasharray="3,3" />
+                      <line x1="30" y1="70" x2="520" y2="70" stroke="#f1f5f9" stroke-dasharray="3,3" />
+                      <line x1="30" y1="120" x2="520" y2="120" stroke="#f1f5f9" stroke-dasharray="3,3" />
+                      <line x1="30" y1="150" x2="520" y2="150" stroke="#cbd5e1" stroke-width="1.5" />
+
+                      <!-- Draw gradient area beneath curves -->
+                      <path d="M 50,150 L 50,123 L 140,111 L 230,95 L 320,78 L 410,50 L 500,25 L 500,150 Z" fill="url(#gradientCurve)" />
+                      
+                      <!-- Draw main connection signal path line -->
+                      <path d="M 50,123 L 140,111 L 230,95 L 320,78 L 410,50 L 500,25" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                      <!-- Node circles and popups -->
+                      <circle cx="50" cy="123" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+                      <circle cx="140" cy="111" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+                      <circle cx="230" cy="95" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+                      <circle cx="320" cy="78" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+                      <circle cx="410" cy="50" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+                      <circle cx="500" cy="25" r="5" fill="#ffffff" stroke="#10b981" stroke-width="2.5" />
+
+                      <!-- Labels for axes -->
+                      <text x="50" y="168" fill="#475569" font-size="10" text-anchor="middle" font-family="Vazirmatn">فروردین</text>
+                      <text x="140" y="168" fill="#475569" font-size="10" text-anchor="middle" font-family="Vazirmatn">اردیبهشت</text>
+                      <text x="230" y="168" fill="#475569" font-size="10" text-anchor="middle" font-family="Vazirmatn">خرداد</text>
+                      <text x="320" y="168" fill="#475569" font-size="10" text-anchor="middle" font-family="Vazirmatn">تیر</text>
+                      <text x="410" y="168" fill="#475569" font-size="10" text-anchor="middle" font-family="Vazirmatn">مرداد</text>
+                      <text x="500" y="168" fill="#475569" font-size="10" text-anchor="middle" font-family="Vazirmatn">شهریور</text>
+
+                      <!-- Metric details popups -->
+                      <text x="50" y="112" fill="#1e293b" font-size="9" text-anchor="middle" font-weight="bold">۱.۲</text>
+                      <text x="140" y="100" fill="#1e293b" font-size="9" text-anchor="middle" font-weight="bold">۱.۸</text>
+                      <text x="230" y="84" fill="#1e293b" font-size="9" text-anchor="middle" font-weight="bold">۲.۴</text>
+                      <text x="320" y="67" fill="#1e293b" font-size="9" text-anchor="middle" font-weight="bold">۳.۱</text>
+                      <text x="410" y="39" fill="#1e293b" font-size="9" text-anchor="middle" font-weight="bold">۴.۳</text>
+                      <text x="500" y="14" fill="#10b981" font-size="10" text-anchor="middle" font-weight="bold">۵.۲</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Best sellers product bars widget -->
+                <div class="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col" id="chart-best-sellers">
+                  <div class="flex items-center gap-2 mb-4">
+                    <mat-icon class="text-emerald-600">local_fire_department</mat-icon>
+                    <h3 class="text-sm font-black text-slate-800">اقلام پرفروش فروشگاه</h3>
+                  </div>
+
+                  <div class="space-y-4 flex-1 flex flex-col justify-center" id="bestsellers-list">
+                    @for (bar of chartBars(); track bar.index) {
+                      <div class="space-y-1.5" [id]="'bestseller-bar-' + bar.index">
+                        <div class="flex items-center justify-between text-xs">
+                          <span class="text-slate-700 font-bold truncate max-w-[170px]">{{ bar.name }}</span>
+                          <span class="text-emerald-700 font-extrabold font-mono">{{ bar.salesCount }} سفارش</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200/40">
+                          <div class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-1000"
+                            [style.width.%]="bar.height">
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Compact table of Recent Orders -->
+              <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs" id="dashboard-recent-orders-card">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-2">
+                    <mat-icon class="text-emerald-600">history_edu</mat-icon>
+                    <h3 class="text-sm font-black text-slate-800">تراکنش‌های ثبت شده اخیر</h3>
+                  </div>
+                  <button type="button" (click)="setTab('orders')" class="text-xs text-emerald-600 hover:text-emerald-700 transition-colors flex items-center gap-1 cursor-pointer">
+                    <span>مشاهده تمام فاکتورها</span>
+                    <mat-icon class="text-xs">arrow_back</mat-icon>
+                  </button>
+                </div>
+
+                <div class="overflow-x-auto" id="recent-orders-table-wrapper">
+                  <table class="w-full text-inner-table" id="table-recent-orders">
+                    <thead>
+                      <tr class="border-b border-slate-100 text-slate-500 text-xs text-right whitespace-nowrap">
+                        <th class="pb-3 pr-2 font-semibold">کد رهگیری</th>
+                        <th class="pb-3 font-semibold">مشتری گرامی</th>
+                        <th class="pb-3 font-semibold">تاریخ ثبت</th>
+                        <th class="pb-3 text-left font-semibold">مجموع پرداختی</th>
+                        <th class="pb-3 text-center font-semibold">وضعیت فاکتور</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs">
+                      @for (ord of orders().slice(0, 3); track ord.id) {
+                        <tr class="hover:bg-slate-50/50 transition-colors">
+                          <td class="py-3 pr-2 font-mono font-bold text-slate-700">{{ ord.id }}</td>
+                          <td class="py-3 font-bold text-slate-800">{{ ord.customer }}</td>
+                          <td class="py-3 text-slate-500">{{ ord.date }}</td>
+                          <td class="py-3 text-left font-bold text-emerald-600 font-mono">{{ ord.total.toLocaleString('fa-IR') }} تومان</td>
+                          <td class="py-3 text-center">
+                            <span [class.bg-amber-50]="ord.status === 'pending'" [class.text-amber-700]="ord.status === 'pending'" [class.border-amber-200]="ord.status === 'pending'"
+                              [class.bg-blue-50]="ord.status === 'processing'" [class.text-blue-700]="ord.status === 'processing'" [class.border-blue-200]="ord.status === 'processing'"
+                              [class.bg-emerald-50]="ord.status === 'shipped'" [class.text-emerald-700]="ord.status === 'shipped'" [class.border-emerald-200]="ord.status === 'shipped'"
+                              [class.bg-rose-50]="ord.status === 'cancelled'" [class.text-rose-700]="ord.status === 'cancelled'" [class.border-rose-200]="ord.status === 'cancelled'"
+                              class="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-bold border shadow-xs">
+                              @switch (ord.status) {
+                                @case ('pending') { معلق }
+                                @case ('processing') { در حال پردازش }
+                                @case ('shipped') { ارسال شده }
+                                @case ('cancelled') { لغو شده }
+                              }
+                            </span>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          }
+
+          <!-- 2. PRODUCTS TAB PANEL -->
+          @if (activeTab() === 'products') {
+            <div class="space-y-5" id="panel-products">
+              
+              <!-- Toolbar: Search filter + Add Product -->
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs" id="products-toolbar">
+                <div class="flex flex-col sm:flex-row gap-3 flex-1" id="toolbar-filters">
+                  <div class="relative flex-1">
+                    <input type="text" [value]="searchProductQuery()" (input)="searchProductQuery.set($any($event.target).value)"
+                      placeholder="نام کالا یا دسته‌بندی را وارد کنید..."
+                      class="w-full bg-slate-50 border border-slate-200 rounded-xl pr-9 pl-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+                    <mat-icon class="absolute right-3 top-3.5 text-slate-400 text-sm">search</mat-icon>
+                  </div>
+                  
+                  <select [value]="selectedProductCategory()" (change)="selectedProductCategory.set($any($event.target).value)"
+                    class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 focus:outline-hidden focus:border-emerald-500 cursor-pointer">
+                    <option value="all">همه دسته‌بندی‌ها</option>
+                    @for (cat of CATEGORIES; track cat) {
+                      <option [value]="cat">{{ cat }}</option>
+                    }
+                  </select>
+                </div>
+
+                <button type="button" (click)="openAddProductModal()" id="btn-add-product"
+                  class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-5 py-3 rounded-xl transition-colors cursor-pointer shadow-md border border-emerald-550">
+                  <mat-icon class="text-sm">add</mat-icon>
+                  <span>ثبت محصول جدید</span>
+                </button>
+              </div>
+
+              <!-- Grid display catalog products -->
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="products-catalog-grid">
+                @for (prod of filteredProducts(); track prod.id) {
+                  <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:border-slate-300 hover:shadow-sm transition-all flex flex-col relative group" [id]="'product-cell-' + prod.id">
+                    
+                    <div class="relative h-44 bg-slate-100 overflow-hidden" [id]="'product-cell-image-' + prod.id">
+                      <img [src]="prod.imageUrl" [alt]="prod.name" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent"></div>
+                      
+                      <!-- Category tag on image -->
+                      <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-md text-emerald-800 px-3 py-1 rounded-full text-[9px] font-black tracking-wide border border-slate-200">
+                        {{ prod.category }}
+                      </span>
+
+                      <!-- Current stock condition badge -->
+                      @if (prod.stock < 10) {
+                        <span class="absolute top-3 left-3 bg-rose-600 text-white px-2.5 py-1 rounded-full text-[8px] font-black flex items-center gap-1 animate-pulse border border-rose-500">
+                          <mat-icon class="text-[9px]">warning</mat-icon>
+                          <span>کاهش انبار ({{ prod.stock }} عدد)</span>
+                        </span>
+                      } @else {
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-slate-700 px-2.5 py-1 rounded-full text-[8px] font-bold border border-slate-200">
+                          انبار: {{ prod.stock }} عدد
+                        </span>
+                      }
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4" [id]="'product-cell-desc-' + prod.id">
+                      <div>
+                        <h4 class="text-xs font-black text-slate-800 hover:text-emerald-600 transition-colors mb-1.5 leading-relaxed">{{ prod.name }}</h4>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                          <span>شناسه ثبت: <strong class="font-mono">{{ prod.id }}</strong></span>
+                          <span>سفارشات تحویل شده: <strong class="text-emerald-650">{{ prod.salesCount }}</strong></span>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <div class="flex flex-col">
+                          <span class="text-[9px] text-slate-400 font-bold block">قیمت کالا</span>
+                          <span class="text-sm font-black text-emerald-700 font-mono">{{ prod.price.toLocaleString('fa-IR') }} تومان</span>
+                        </div>
+
+                        <!-- Panel edit product tools -->
+                        <div class="flex items-center gap-1.5" [id]="'product-cell-actions-' + prod.id">
+                          <button type="button" (click)="openEditProductModal(prod)" [id]="'btn-edit-prod-' + prod.id"
+                            class="size-8 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 hover:text-orange-850 transition-all flex items-center justify-center cursor-pointer border border-orange-100"
+                            aria-label="ویرایش">
+                            <mat-icon class="text-sm">edit</mat-icon>
+                          </button>
+                          
+                          <button type="button" (click)="deleteProduct(prod.id, prod.name)" [id]="'btn-del-prod-' + prod.id"
+                            class="size-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-rose-850 transition-all flex items-center justify-center cursor-pointer border border-rose-100"
+                            aria-label="حذف">
+                            <mat-icon class="text-sm">delete</mat-icon>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                }
+                @if (filteredProducts().length === 0) {
+                  <div class="col-span-full py-16 text-center text-xs text-slate-450" id="empty-catalog-alert">محصولی بیاب نشد. لطفاً فیلترها را از نو بررسی کنید.</div>
+                }
+              </div>
+
+            </div>
+          }
+
+          <!-- 3. ORDERS TAB PANEL -->
+          @if (activeTab() === 'orders') {
+            <div class="space-y-5" id="panel-orders">
+              
+              <!-- Orders filtering widgets -->
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs" id="orders-toolbar">
+                <div class="flex items-center gap-2">
+                  <mat-icon class="text-emerald-600">filter_list</mat-icon>
+                  <label class="text-xs font-bold text-slate-700" for="filter-orders-status">بررسی فیلتر با وضعیت سفارش:</label>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="filter-orders-btns">
+                  @for (opt of [{v:'all', t:'همه فاکتورها'}, {v:'pending', t:'در انتظار پرداخت'}, {v:'processing', t:'در حال پردازش'}, {v:'ready', t:'آماده ارسال'}, {v:'shipped', t:'ارسال شده'}, {v:'cancelled', t:'لغوشده'}]; track opt.v) {
+                    <button type="button" (click)="orderStatusFilter.set(opt.v)" [id]="'filter-order-btn-' + opt.v"
+                      [class.bg-emerald-600]="orderStatusFilter() === opt.v"
+                      [class.text-white]="orderStatusFilter() === opt.v"
+                      [class.bg-slate-50]="orderStatusFilter() !== opt.v"
+                      [class.text-slate-600]="orderStatusFilter() !== opt.v"
+                      class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all border border-slate-250 cursor-pointer">
+                      {{ opt.t }}
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <!-- Main Orders Tracking Table -->
+              <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs" id="orders-table-card">
+                <div class="overflow-x-auto" id="orders-table-wrapper">
+                  <table class="w-full text-inner-table text-right text-xs" id="table-orders-tracker">
+                    <thead>
+                      <tr class="border-b border-slate-100 text-slate-500 whitespace-nowrap bg-slate-50/50">
+                        <th class="py-4 pr-4 font-semibold">شناسه یکتا</th>
+                        <th class="py-4 font-semibold">مشتری</th>
+                        <th class="py-4 font-semibold">تلفن تماس</th>
+                        <th class="py-4 font-semibold">تاریخ فاکتور</th>
+                        <th class="py-4 font-semibold">اقلام سبد خرید</th>
+                        <th class="py-4 text-left font-semibold">مجموع پرداختی</th>
+                        <th class="py-4 text-center font-semibold">تغییر وضعیت</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-medium">
+                      @for (ord of filteredOrders(); track ord.id) {
+                        <tr class="hover:bg-slate-50/40 transition-colors" [id]="'order-row-' + ord.id">
+                          <td class="py-4 pr-4 font-mono font-bold text-slate-700">
+                            {{ ord.id }}
+                          </td>
+                          <td class="py-4 font-bold text-slate-800">{{ ord.customer }}</td>
+                          <td class="py-4 font-mono text-slate-500 text-right" dir="ltr">{{ ord.phone }}</td>
+                          <td class="py-4 text-slate-500">{{ ord.date }}</td>
+                          <td class="py-4 text-slate-700">
+                            <span class="block text-[11px] truncate max-w-[200px]" [title]="ord.items[0]?.productName">
+                              @for (it of ord.items; track $index) {
+                                <span>{{ it.productName }} ({{ it.count }}×) </span>
+                              }
+                            </span>
+                          </td>
+                          <td class="py-4 text-left font-bold text-emerald-600 font-mono">{{ ord.total.toLocaleString('fa-IR') }} تومان</td>
+                          <td class="py-4 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                              <!-- Select transition dropdown -->
+                              <select [value]="ord.status" (change)="updateOrderStatus(ord.id, $any($event.target).value)" [id]="'change-order-select-' + ord.id"
+                                class="bg-slate-50 border border-slate-205 rounded-md px-2 py-1 text-[11px] text-slate-750 focus:outline-hidden focus:border-emerald-500/80 cursor-pointer">
+                                <option value="pending">در انتظار پرداخت</option>
+                                <option value="processing">در حال پردازش</option>
+                                <option value="ready">آماده ارسال</option>
+                                <option value="shipped">ارسال شده</option>
+                                <option value="cancelled">لغو شده</option>
+                              </select>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                      @if (filteredOrders().length === 0) {
+                        <tr>
+                          <td colspan="7" class="py-12 text-center text-xs text-slate-450">فاکتوری متناسب با وضعیت فیلتر پیدا نشد.</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          }
+
+          <!-- 4. SITE CONTENT TAB PANEL -->
+          @if (activeTab() === 'content') {
+            <div class="space-y-5" id="panel-content">
+              
+              <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs max-w-2xl mx-auto" id="content-settings-card">
+                <div class="flex items-center gap-2.5 mb-6 pb-4 border-b border-slate-100">
+                  <div class="size-9 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center border border-teal-100">
+                    <mat-icon>edit_note</mat-icon>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-black text-slate-800">پیکربندی هویت و بنرهای متنی پرتال</h3>
+                    <p class="text-[10px] text-slate-400">ویرایش عبور در کسری از ثانیه روی دیتابیس سینک خواهد شد.</p>
+                  </div>
+                </div>
+
+                <form [formGroup]="contentForm" (ngSubmit)="updateContentConfig()" class="space-y-4" id="content-form">
+                  
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-slate-600 block mr-1" for="logoText">نام برند فروشگاه</label>
+                    <input formControlName="logoText" id="logoText" type="text"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-slate-600 block mr-1" for="heroTitle">عنوان هدر صفحه اصلی (Hero Title)</label>
+                    <input formControlName="heroTitle" id="heroTitle" type="text"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-slate-600 block mr-1" for="heroDescription">توضیحات معرفی فروشگاه (Hero Description)</label>
+                    <textarea formControlName="heroDescription" id="heroDescription" rows="3"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white resize-none"></textarea>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-slate-600 block mr-1" for="announcement">متن بنر اعلانات بالای صفحه</label>
+                    <input formControlName="announcement" id="announcement" type="text"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-slate-600 block mr-1" for="phoneNumber">پشتیبانی تلفنی تماس</label>
+                    <input formControlName="phoneNumber" id="phoneNumber" type="text"
+                      class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white text-left" />
+                  </div>
+
+                  <button type="submit" [disabled]="submitting() || contentForm.invalid" id="btn-save-content"
+                    class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-3.5 rounded-xl transition-all shadow-md cursor-pointer border border-emerald-550 mt-4">
+                    @if (submitting()) {
+                      <span class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+                      <span>در حال ذخیره اطلاعات...</span>
+                    } @else {
+                      <mat-icon class="text-sm">save</mat-icon>
+                      <span>ذخیره‌سازی هویت و متون سایت</span>
+                    }
+                  </button>
+
+                </form>
+              </div>
+
+            </div>
+          }
+
+          <!-- 5. USERS TAB PANEL -->
+          @if (activeTab() === 'users') {
+            <div class="space-y-5" id="panel-users">
+              
+              <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs" id="users-table-card">
+                <div class="overflow-x-auto" id="users-table-wrapper">
+                  <table class="w-full text-inner-table text-right text-xs" id="table-users">
+                    <thead>
+                      <tr class="border-b border-slate-100 text-slate-500 whitespace-nowrap bg-slate-50/50">
+                        <th class="py-4 pr-4 font-semibold">پرسنل گرامی</th>
+                        <th class="py-4 font-semibold">نام کاربری</th>
+                        <th class="py-4 font-semibold">سطح انتصابی</th>
+                        <th class="py-4 font-semibold">پست الکترونیکی</th>
+                        <th class="py-4 text-center font-semibold">وضعیت دسترسی</th>
+                        <th class="py-4 text-center font-semibold">اقدام ویرایش</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                      @for (usr of users(); track usr.id) {
+                        <tr class="hover:bg-slate-50/40 transition-colors" [id]="'user-row-' + usr.id">
+                          <td class="py-4 pr-4 font-bold text-slate-800 flex items-center gap-2.5">
+                            <div class="size-8 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-xs border border-slate-200">
+                              {{ usr.name.substring(0, 2) }}
+                            </div>
+                            <span>{{ usr.name }}</span>
+                          </td>
+                          <td class="py-4 font-mono font-bold text-slate-700">{{ usr.username }}</td>
+                          <td class="py-4">
+                            <span [class.bg-purple-50]="usr.role === 'admin'" [class.text-purple-700]="usr.role === 'admin'" [class.border-purple-200]="usr.role === 'admin'"
+                              [class.bg-blue-50]="usr.role === 'writer'" [class.text-blue-700]="usr.role === 'writer'" [class.border-blue-200]="usr.role === 'writer'"
+                              [class.bg-indigo-50]="usr.role === 'operator'" [class.text-indigo-700]="usr.role === 'operator'" [class.border-indigo-200]="usr.role === 'operator'"
+                              class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold border shadow-xs">
+                              @switch (usr.role) {
+                                @case ('admin') { مدیر ارشدکل }
+                                @case ('writer') { ویرایشگر محتوا }
+                                @case ('operator') { اپراتور فروش }
+                              }
+                            </span>
+                          </td>
+                          <td class="py-4 text-slate-505 font-mono">{{ usr.email }}</td>
+                          <td class="py-4 text-center">
+                            <span [class.bg-emerald-50]="usr.status === 'active'" [class.text-emerald-700]="usr.status === 'active'" [class.border-emerald-250]="usr.status === 'active'"
+                              [class.bg-slate-100]="usr.status === 'inactive'" [class.text-slate-500]="usr.status === 'inactive'" [class.border-slate-300]="usr.status === 'inactive'"
+                              class="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-bold border shadow-xs">
+                              {{ usr.status === 'active' ? 'فعال سیستم' : 'غیرفعال' }}
+                            </span>
+                          </td>
+                          <td class="py-4 text-center">
+                            <button type="button" (click)="openEditUserModal(usr)" [id]="'btn-edit-usr-' + usr.id"
+                              class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 border border-slate-250 px-3 py-1.5 rounded-lg text-[10px] font-bold text-emerald-750 transition-all cursor-pointer shadow-xs">
+                              <mat-icon class="text-xs">manage_accounts</mat-icon>
+                              <span>پیکربندی دسترسی</span>
+                            </button>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          }
+
+          <!-- 6. DISCOUNTS TAB PANEL -->
+          @if (activeTab() === 'discounts') {
+            <div class="space-y-5" id="panel-discounts">
+              
+              <!-- Title Bar featuring Coupon Generator -->
+              <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between shadow-xs" id="discounts-toolbar">
+                <div class="flex items-center gap-2">
+                  <mat-icon class="text-emerald-600">confirmation_number</mat-icon>
+                  <h3 class="text-xs font-bold text-slate-800">تخفیف‌های زمان‌دار و کمپین‌های کوپن خرید موثر</h3>
+                </div>
+
+                <button type="button" (click)="openAddDiscountModal()" id="btn-add-discount"
+                  class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all cursor-pointer border border-emerald-550 shadow-xs">
+                  <mat-icon class="text-sm">add_circle</mat-icon>
+                  <span>ساخت کوپن جدید</span>
+                </button>
+              </div>
+
+              <!-- Content and Grid layout codes active -->
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="discounts-grid">
+                @for (dsc of discounts(); track dsc.id) {
+                  <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-emerald-300 transition-all shadow-xs" [id]="'discount-cell-' + dsc.id">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-block bg-emerald-50 text-emerald-800 font-mono font-black text-sm px-3.5 py-1 rounded-md border border-emerald-200 select-all cursor-pointer">
+                          {{ dsc.code }}
+                        </span>
+                        <span class="text-xs font-bold text-slate-655">{{ dsc.percent }}% کسر قیمت</span>
+                      </div>
+                      
+                      <p class="text-xs font-bold text-slate-700 leading-relaxed">{{ dsc.description || 'بدون توضیح تفصیلی در سیستم' }}</p>
+                      <div class="text-[10px] text-slate-550 font-bold">سقف تخفیف مجاز: <span class="font-mono text-slate-700">{{ dsc.maxAmount > 0 ? (dsc.maxAmount.toLocaleString('fa-IR') + ' تومان') : 'فاقد حد مجاز' }}</span></div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-[10px] text-slate-500">
+                      <span>تاریخ انقضای فعال: <strong class="text-rose-650 font-mono">{{ dsc.expiry }}</strong></span>
+                      
+                      <button type="submit" (click)="deleteDiscount(dsc.id, dsc.code)" [id]="'btn-del-dsc-' + dsc.id"
+                        class="text-rose-650 hover:text-rose-750 font-black hover:bg-rose-50 px-2.5 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1 border border-transparent hover:border-rose-100 shadow-xs">
+                        <mat-icon class="text-xs">cancel</mat-icon>
+                        <span>لغو کوپن</span>
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+
+            </div>
+          }
+
+          <!-- 7. SETTINGS TAB PANEL -->
+          @if (activeTab() === 'settings') {
+            <div class="space-y-5" id="panel-settings">
+              
+              <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs max-w-2xl mx-auto space-y-6" id="settings-card">
+                <div class="space-y-1 pb-4 border-b border-slate-100">
+                  <h3 class="text-sm font-black text-slate-800">تنظیمات اصلی و وضعیت امنیتی سامانه</h3>
+                  <p class="text-[10px] text-slate-400">پیکربندی وضعیت فروش آنلاین و فایروال‌های اتصال به پایگاه اطلاعات</p>
+                </div>
+
+                <div class="space-y-4" id="settings-options">
+                   <!-- Option 1 -->
+                  <div class="flex items-center justify-between p-4 bg-slate-50/50 border border-slate-200 rounded-2xl animate-fade-in" id="setting-opt-operational">
+                    <div class="flex items-start gap-3">
+                      <mat-icon class="text-emerald-600 mt-0.5">power_settings_new</mat-icon>
+                      <div class="space-y-0.5">
+                        <span class="text-xs font-bold text-slate-850 block">وضعیت بهره‌برداری فروشگاه</span>
+                        <p class="text-[10px] text-slate-400">فعال بودن سبد خرید و فاکتوردهی الکترونیکی به مشتریان</p>
+                      </div>
+                    </div>
+                    <span class="bg-emerald-50 text-emerald-800 border border-emerald-200/50 rounded-md px-3 py-1 text-[10px] font-black">فعال و عملیاتی</span>
+                  </div>
+
+                  <!-- Option 2 -->
+                  <div class="flex items-center justify-between p-4 bg-slate-50/50 border border-slate-200 rounded-2xl animate-fade-in" id="setting-opt-database">
+                    <div class="flex items-start gap-3">
+                      <mat-icon class="text-emerald-600 mt-0.5">security</mat-icon>
+                      <div class="space-y-0.5">
+                        <span class="text-xs font-bold text-slate-850 block">پشتیبان‌گیری خودکار دیتابیس</span>
+                        <p class="text-[10px] text-slate-400">ذخیره نسخه کپی امن بر روی فضای ذخیره‌سازی سرد هارد</p>
+                      </div>
+                    </div>
+                    <span class="bg-indigo-50 text-indigo-800 border border-indigo-200/50 rounded-md px-3 py-1 text-[10px] font-black">هر ۲۴ ساعت یکبار</span>
+                  </div>
+
+                  <!-- Option 3 -->
+                  <div class="flex items-center justify-between p-4 bg-slate-50/50 border border-slate-200 rounded-2xl animate-fade-in" id="setting-opt-firewall">
+                    <div class="flex items-start gap-3">
+                      <mat-icon class="text-emerald-600 mt-0.5">vpn_lock</mat-icon>
+                      <div class="space-y-0.5">
+                        <span class="text-xs font-bold text-slate-850 block">حصار الکترونیکی خریداران (IP Filter)</span>
+                        <p class="text-[10px] text-slate-400">انسداد رفتارهای مخرب هکرها و باتهای اسپمر</p>
+                      </div>
+                    </div>
+                    <span class="bg-slate-100 border border-slate-250 text-slate-655 rounded-md px-3 py-1 text-[10px] font-bold">پایش فعال</span>
+                  </div>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-250/40 rounded-2xl p-4 text-[11px] text-emerald-900 leading-relaxed" id="settings-note">
+                  <span class="font-bold text-emerald-800 block mb-0.5">📌 تذکر امنیتی:</span>
+                  <span>اعمال تغییرات بنیادی در شبکه نیازمند هماهنگی کتبی با دپارتمان فناوری اطلاعات هلدینگ ایران افق می‌باشد. کلیه دسترسی‌ها با ثبت آی‌پی کارکنان لاگ می‌گردد.</span>
+                </div>
+              </div>
+
+            </div>
+          }
+
+          <!-- 8. REPORTS TAB PANEL -->
+          @if (activeTab() === 'reports') {
+            <div class="space-y-5" id="panel-reports">
+              
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="reports-grids">
+                
+                <!-- Category Share report chart (mock SVG diagram) -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs flex flex-col justify-between" id="report-category-distribution animate-fade-in">
+                  <div class="flex items-center gap-2 mb-4">
+                    <mat-icon class="text-emerald-600">pie_chart</mat-icon>
+                    <h3 class="text-sm font-black text-slate-800">توزیع سهم فروش در دسته‌بندی‌ها (ارزش ریالی)</h3>
+                  </div>
+
+                  <div class="flex-1 flex flex-col items-center justify-center py-6" id="report-pie-layout">
+                    <!-- Donut SVG drawing mock segments beautifully -->
+                    <svg viewBox="0 0 160 160" class="size-38 overflow-visible">
+                      <circle cx="80" cy="80" r="55" fill="none" stroke="#10b981" stroke-width="12" stroke-dasharray="140,50" stroke-dashoffset="0" />
+                      <circle cx="80" cy="80" r="55" fill="none" stroke="#f59e0b" stroke-width="12" stroke-dasharray="80,110" stroke-dashoffset="-140" />
+                      <circle cx="80" cy="80" r="55" fill="none" stroke="#ec4899" stroke-width="12" stroke-dasharray="60,130" stroke-dashoffset="-220" />
+                      <circle cx="80" cy="80" r="55" fill="none" stroke="#6366f1" stroke-width="12" stroke-dasharray="60,130" stroke-dashoffset="-280" />
+                      
+                      <!-- Absolute center text -->
+                      <text x="80" y="85" fill="#1e293b" font-size="11" text-anchor="middle" font-weight="extrabold" font-family="Vazirmatn">فروش کل</text>
+                    </svg>
+
+                    <!-- Legends -->
+                    <div class="grid grid-cols-2 gap-4 mt-6 text-xs w-full px-4" id="report-pie-legends">
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-emerald-500"></span>
+                        <span class="text-slate-700 font-bold">مواد غذایی و زعفران (۴۵٪)</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-amber-500"></span>
+                        <span class="text-slate-700 font-bold">نوشیدنی و دمنوش (۲۵٪)</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-pink-500"></span>
+                        <span class="text-slate-700 font-bold">سوغات محلی (۱۸٪)</span>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-indigo-500"></span>
+                        <span class="text-slate-700 font-bold">آجیل و خشکبار (۱۲٪)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Low Stock Products alert sheet -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-xs" id="report-stock-warnings">
+                  <div class="flex items-center gap-2 mb-4">
+                    <mat-icon class="text-rose-600">inventory_2</mat-icon>
+                    <h3 class="text-sm font-black text-slate-800">هشدار اتمام موجودی کالاها در انبار</h3>
+                  </div>
+
+                  <div class="space-y-4" id="low-inventory-alerts">
+                    @for (p of products(); track p.id) {
+                      @if (p.stock < 15) {
+                        <div class="flex items-center justify-between p-3.5 bg-slate-50/50 border border-slate-200 rounded-xl" [id]="'low-stock-cell-' + p.id">
+                          <div class="flex items-center gap-3">
+                            <span class="size-2.5 rounded-full" [class.bg-rose-500]="p.stock < 10" [class.bg-amber-500]="p.stock >= 10"></span>
+                            <span class="text-xs font-bold text-slate-800">{{ p.name }}</span>
+                          </div>
+                          
+                          <div class="flex items-center gap-3 text-xs">
+                            <span class="text-slate-550 font-medium">موجودی: <strong class="text-slate-800">{{ p.stock }} عدد</strong></span>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md text-[9px] font-black border"
+                              [class.bg-rose-50]="p.stock < 10" [class.text-rose-700]="p.stock < 10" [class.border-rose-200]="p.stock < 10"
+                              [class.bg-amber-50]="p.stock >= 10" [class.text-amber-700]="p.stock >= 10" [class.border-amber-200]="p.stock >= 10">
+                              {{ p.stock < 10 ? 'شارژ ضروری' : 'شارژ تدریجی' }}
+                            </span>
+                          </div>
+                        </div>
+                      }
+                    }
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          }
+          @if (activeTab() === 'about') {
+            <div class="space-y-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm" id="panel-about">
+              <h2 class="text-xl font-black text-slate-800">درباره ایران افق</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                ایران افق با بیش از ۱۵ سال تجربه، ارائه‌دهنده تخصصی پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر و پشتیبانی حرفه‌ای در سراسر کشور است.
+              </p>
+            </div>
+          }
+        }
+
+      </div>
+    </main>
+  </div>
+}
+
+<!-- EDITING PRODUCT DIALOG OVERLAY (MODAL) -->
+@if (isEditingProduct()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-xs font-sans" dir="rtl" id="product-modal">
+    <div class="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl space-y-6 relative" id="product-modal-card">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100" id="product-modal-header">
+        <h3 class="text-sm font-black text-slate-850">
+          {{ activeProductId() ? 'ویرایش جزئیات محصول کاتالوگ' : 'ثبت نام و اضافه کالا جدید در سیستم' }}
+        </h3>
+        <button type="button" (click)="isEditingProduct.set(false)" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg hover:bg-slate-50 cursor-pointer" id="btn-close-prod-modal">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <form [formGroup]="productForm" (ngSubmit)="saveProduct()" class="space-y-4" id="product-modal-form">
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-650 block mr-1" for="prod-name">عنوان کامل کالا</label>
+          <input formControlName="name" id="prod-name" type="text" placeholder="مثال: خلال پسته ممتاز قزوین"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-655 block mr-1" for="prod-price">قیمت فی (تومان)</label>
+            <input formControlName="price" id="prod-price" type="number" placeholder="مثال: ۳۴۰۰۰۰"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-right" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-655 block mr-1" for="prod-stock">تعداد انبار (موجودی)</label>
+            <input formControlName="stock" id="prod-stock" type="number" placeholder="مثال: ۵۰"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-right" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-655 block mr-1" for="prod-category">دسته‌بندی موضوعی</label>
+          <input formControlName="category" id="prod-category" type="text" placeholder="مثال: مواد غذایی"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-655 block mr-1" for="prod-image">آدرس عکس کالا (URL)</label>
+          <input formControlName="imageUrl" id="prod-image" type="text" placeholder="https://picsum.photos/..."
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-left" dir="ltr" />
+        </div>
+
+        <button type="submit" [disabled]="submitting() || productForm.invalid" id="btn-save-prod-modal"
+          class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:bg-emerald-300 text-white font-bold text-xs py-3.5 rounded-xl transition-all shadow-md cursor-pointer border border-emerald-550">
+          @if (submitting()) {
+            <span class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+            <span>در حال ارسال اطلاعات...</span>
+          } @else {
+            <mat-icon class="text-sm">save</mat-icon>
+            <span>ذخیره‌سازی اطلاعات محصول</span>
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- ADDING DISCOUNT SCHEMES DIALOG OVERLAY (MODAL) -->
+@if (isAddingDiscount()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-xs font-sans" dir="rtl" id="discount-modal">
+    <div class="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl space-y-6 relative" id="discount-modal-card">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100" id="discount-modal-header">
+        <h3 class="text-sm font-black text-slate-850">ثبت و ایجاد کد تخفیف جدید در جشنواره</h3>
+        <button type="button" (click)="isAddingDiscount.set(false)" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg hover:bg-slate-50 cursor-pointer" id="btn-close-dsc-modal">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <form [formGroup]="discountForm" (ngSubmit)="saveDiscount()" class="space-y-4" id="discount-modal-form">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-650 block mr-1" for="dsc-code">کد تخفیف (بزرگ)</label>
+            <input formControlName="code" id="dsc-code" type="text" placeholder="مثال: HAFTSEEN"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-left uppercase" dir="ltr" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-650 block mr-1" for="dsc-percent">درصد کسر تخفیف (۱-۱۰۰)</label>
+            <input formControlName="percent" id="dsc-percent" type="number" placeholder="مثال: ۱۵"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-right" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-655 block mr-1" for="dsc-max">حداکثر سقف تخفیف (تومان)</label>
+            <input formControlName="maxAmount" id="dsc-max" type="number" placeholder="مثال: ۵۰۰۰۰۰"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-right" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-655 block mr-1" for="dsc-expiry">تاریخ انقضا کد تخفیف</label>
+            <input formControlName="expiry" id="dsc-expiry" type="text" placeholder="مثال: ۱۴۰۵/۱۲/۲۹"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-right" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-655 block mr-1" for="dsc-desc">شرح جشنواره و اعمال کوپن</label>
+          <textarea formControlName="description" id="dsc-desc" rows="2" placeholder="توضیحاتی برای خریداران یا گزارشها سیستم..."
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white resize-none"></textarea>
+        </div>
+
+        <button type="submit" [disabled]="submitting() || discountForm.invalid" id="btn-save-dsc-modal"
+          class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:bg-emerald-300 text-white font-bold text-xs py-3.5 rounded-xl transition-all shadow-md cursor-pointer border border-emerald-550">
+          @if (submitting()) {
+            <span class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+            <span>در حال ایجاد کد تخفیف...</span>
+          } @else {
+            <mat-icon class="text-sm">save</mat-icon>
+            <span>ساخت و انتشار کوپن</span>
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+}
+
+<!-- USER POLICY/ROLE DIALOG OVERLAY (MODAL) -->
+@if (isEditingUser()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-xs font-sans" dir="rtl" id="user-modal">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl space-y-6 relative" id="user-modal-card">
+      
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100" id="user-modal-header">
+        <h3 class="text-sm font-black text-slate-850">پیکربندی سطوح دسترسی پرسنل</h3>
+        <button type="button" (click)="isEditingUser.set(false)" class="text-slate-400 hover:text-slate-800 p-1 rounded-lg hover:bg-slate-50 cursor-pointer" id="btn-close-user-modal">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <form [formGroup]="userForm" (ngSubmit)="saveUser()" class="space-y-4" id="user-modal-form">
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-650 block mr-1" for="usr-name">نام و نام خانوادگی</label>
+          <input formControlName="name" id="usr-name" type="text"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-slate-650 block mr-1" for="usr-email">پست الکترونیکی پرسنلی</label>
+          <input formControlName="email" id="usr-email" type="email"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-emerald-500 focus:bg-white font-mono text-left" dir="ltr" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-650 block mr-1" for="usr-role">منصب اداری (پوشش مجاز)</label>
+            <select formControlName="role" id="usr-role"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 focus:outline-hidden focus:border-emerald-500/80 cursor-pointer">
+              <option value="admin">مدیر ارشدکل سیستم</option>
+              <option value="writer">ویرایشگر محتوای پرتال</option>
+              <option value="operator">اپراتور فروش کالا</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold text-slate-300 block mr-1" for="usr-status">حالت حساب کاربری</label>
+            <select formControlName="status" id="usr-status"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 focus:outline-hidden focus:border-emerald-500/80 cursor-pointer">
+              <option value="active">دسترسی فعال</option>
+              <option value="inactive">غیرفعال و تعلیق دسترسی</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="submitting() || userForm.invalid" id="btn-save-user-modal"
+          class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:bg-emerald-300 text-white font-black text-xs py-3.5 rounded-xl transition-all shadow-md cursor-pointer border border-emerald-550">
+          @if (submitting()) {
+            <span class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></span>
+            <span>در حال همگام‌سازی دسترسی...</span>
+          } @else {
+            <mat-icon class="text-sm">security</mat-icon>
+            <span>به‌روزرسانی دسترسی کارکنان</span>
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+}

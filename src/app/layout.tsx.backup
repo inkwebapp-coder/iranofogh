@@ -1,0 +1,186 @@
+import type { Metadata } from "next"
+import "./globals.css"
+import { NextIntlClientProvider } from "next-intl"
+import { Toaster } from "@/components/ui/toaster"
+import { Toaster as SonnerToaster } from "@/components/ui/sonner"
+import { ThemeProvider } from "@/components/theme-provider"
+import { CartDrawer } from "@/components/cart-drawer"
+import { CheckoutModal } from "@/components/checkout-modal"
+import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
+import { MobileNav } from "@/components/mobile-nav"
+
+const SITE_URL = "https://iranofogh.site"
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "ایران افق",
+  "alternateName": "Iran Ofogh",
+  "url": SITE_URL,
+  "logo": `${SITE_URL}/logo.svg`,
+  "description": "فروشگاه تخصصی ویدئو  پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "",
+    "addressLocality": "کرج گلشهر",
+    "addressRegion": "البرز",
+    "postalCode": "1234567890",
+    "addressCountry": "IR"
+  },
+  "telephone": ["021-91300858", "026-91300858"],
+  "openingHours": "Sa-Th 09:00-21:00",
+  "image": `${SITE_URL}/images/hero-projector.png`,
+  "priceRange": "$$",
+  "areaServed": ["تهران", "کرج"],
+  "serviceType": [
+    "فروش ویدئو پروژکتور",
+    "نصب دوربین مداربسته",
+    "فروش برق خورشیدی",
+    "فروش قطعات کامپیوتر"
+  ]
+}
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "ایران افق | ویدئو پروژکتور و دوربین مداربسته با گارانتی",
+    template: "%s | ایران افق",
+  },
+  description:
+    "ایران افق، ارائه‌دهنده تخصصی ویدئو  پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر، قیمت منصفانه و پشتیبانی حرفه‌ای در سراسر کشور.",
+  keywords: [
+    "ویدئو پروژکتور",
+    "خرید ویدئو پروژکتور",
+    "دوربین مداربسته",
+    "دوربین تحت شبکه",
+    "برق خورشیدی",
+    "پنل خورشیدی",
+    "قطعات کامپیوتر",
+    "اپسون",
+    "اپتوما",
+    "داهوا",
+    "ایران افق",
+    "نصب دوربین مداربسته",
+    "کیت برق خورشیدی",
+    "اینورتر خورشیدی",
+    "خرید مانیتور",
+    "پردازنده",
+    "iranofogh",
+    "iran ofogh",
+    "iranofogh.site",
+    "کرج گلشهر",
+    "تهران",
+    "خرید دوربین مداربسته کرج",
+    "نصب ویدئو پروژکتور کرج",
+    "فروشگاه برق خورشیدی کرج",
+  ],
+  authors: [{ name: "Iran Ofogh", url: SITE_URL }],
+  creator: "Iran Ofogh",
+  publisher: "Iran Ofogh",
+  icons: {
+    icon: "/logo.svg",
+    apple: "/logo.svg",
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "ایران افق | فروشگاه ویدئو پروژکتور، دوربین مداربسته و قطعات تکنولوژی",
+    description:
+      "خرید ویدئو پروژکتور، دوربین مداربسته داهوا، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر و ارسال سریع در سراسر کشور.",
+    url: SITE_URL,
+    siteName: "ایران افق",
+    type: "website",
+    locale: "fa_IR",
+    images: [
+      {
+        url: "/images/hero-projector.png",
+        width: 1344,
+        height: 768,
+        alt: "ایران افق - فروشگاه تخصصی فناوری",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ایران افق | فروشگاه فناوری",
+    description:
+      "خرید ویدئو پروژکتور، دوربین مداربسته، برق خورشیدی و قطعات کامپیوتر با گارانتی معتبر",
+    images: ["/images/hero-projector.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "technology",
+}
+
+export const viewport = {
+  themeColor: "#10b981",
+  width: "device-width",
+  initialScale: 1,
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+         <head>
+           <script
+             type="application/ld+json"
+             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+           />
+           <script async src="https://www.googletagmanager.com/gtag/js?id=G-5MYS6S4Q2S"></script>
+           <script
+             dangerouslySetInnerHTML={{
+               __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5MYS6S4Q2S');`
+             }}
+           />
+         </head>
+<body
+           className="font-sans antialiased bg-background text-foreground"
+         >
+<ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <NextIntlClientProvider>
+              <div className="w-full">
+                <SiteHeader />
+                <main>{children}</main>
+                <MobileNav />
+                <SiteFooter />
+              </div>
+            </NextIntlClientProvider>
+<Toaster />
+            <SonnerToaster position="top-center" richColors closeButton />
+            <CheckoutModal />
+            <CartDrawer />
+          </ThemeProvider>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.IranOfoghChat = { apiBase: "https://j1h7d5xp9cd1-d.space-z.ai", position: "bottom-left" };`,
+            }}
+          />
+          <script src="https://j1h7d5xp9cd1-d.space-z.ai/iranofogh-chat.js" async />
+           <script async defer src="https://tools.luckyorange.com/core/lo.js?site-id=7f6d5a19" />
+         </body>
+      </html>
+  )
+}

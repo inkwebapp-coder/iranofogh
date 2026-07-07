@@ -1,0 +1,508 @@
+Python 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)] on win32
+Enter "help" below or click "Help" above for more information.
+
+======================= RESTART: F:\siteeeeeeeee\trree.py ======================
+
+============================================================
+🌳 ساختار درختی: F:\siteeeeeeeee
+============================================================
+
+📁 siteeeeeeeee/
+├── 📁 __mocks__
+│   └── 📘 fileMock.ts
+├── 📁 __tests__
+│   ├── 📁 helpers
+│   ├── 📁 hooks
+│   ├── 📄 AmazingDiscount.test.tsx
+│   ├── 📄 BrandConsistency.test.tsx
+│   ├── 📄 CountdownTimer.test.tsx
+│   ├── 📄 DeletedComponents.test.tsx
+│   ├── 📄 FaqSection.test.tsx
+│   ├── 📄 HamburgerMenu.test.tsx
+│   ├── 📄 Header.test.tsx
+│   ├── 📄 HeroSlider.test.tsx
+│   ├── 📄 ImagesExist.test.tsx
+│   ├── 📄 MobileBottomNav.test.tsx
+│   ├── 📄 ProductCarousel.test.tsx
+│   ├── 📄 ProductFilter.test.tsx
+│   ├── 📄 Search.test.tsx
+│   ├── 📄 ShoppingCart.test.tsx
+│   ├── 📄 ThemeToggle.test.tsx
+│   └── 📄 useCart.test.tsx
+├── 📁 assets
+│   └── 📁 .aistudio
+│       └── 📄 .gitignore
+├── 📁 bachup
+│   ├── 📦 1.zip
+│   ├── 📦 end.zip
+│   ├── 📦 finalend.zip
+│   ├── 📦 fino.zip
+│   ├── 📦 iranofogh.site.zip
+│   ├── 📦 link.zip
+│   ├── 📦 siteiranofogh.zip
+│   └── 📦 sitfinal.zip
+├── 📁 db
+│   └── 💾 custom.db
+├── 📁 mini-services
+│   └── 📄 .gitkeep
+├── 📁 prisma
+│   ├── 📄 schema.prisma
+│   └── 📘 seed.ts
+├── 📁 public
+│   ├── 📁 fonts
+│   │   └── 📁 Vazirmatn
+│   │       └── 📁 fonts
+│   │           ├── 📁 ttf
+│   │           │   ├── 📄 Vazirmatn-Black.ttf
+│   │           │   ├── 📄 Vazirmatn-Bold.ttf
+│   │           │   ├── 📄 Vazirmatn-ExtraBold.ttf
+│   │           │   ├── 📄 Vazirmatn-ExtraLight.ttf
+│   │           │   ├── 📄 Vazirmatn-Light.ttf
+│   │           │   ├── 📄 Vazirmatn-Medium.ttf
+│   │           │   ├── 📄 Vazirmatn-Regular.ttf
+│   │           │   ├── 📄 Vazirmatn-SemiBold.ttf
+│   │           │   └── 📄 Vazirmatn-Thin.ttf
+│   │           ├── 📁 variable
+│   │           │   └── 📄 Vazirmatn[wght].ttf
+│   │           └── 📁 webfonts
+│   │               ├── 📄 Vazirmatn-Black.woff2
+│   │               ├── 📄 Vazirmatn-Bold.woff2
+│   │               ├── 📄 Vazirmatn-ExtraBold.woff2
+│   │               ├── 📄 Vazirmatn-ExtraLight.woff2
+│   │               ├── 📄 Vazirmatn-Light.woff2
+│   │               ├── 📄 Vazirmatn-Medium.woff2
+│   │               ├── 📄 Vazirmatn-Regular.woff2
+│   │               ├── 📄 Vazirmatn-SemiBold.woff2
+│   │               ├── 📄 Vazirmatn-Thin.woff2
+│   │               └── 📄 Vazirmatn[wght].woff2
+│   ├── 📁 images
+│   │   ├── 📁 logo
+│   │   │   └── 🖼️ logo_transparent_circle.png
+│   │   ├── 📁 products
+│   │   │   ├── 📁 camera
+│   │   │   │   ├── 🖼️ c1.png
+│   │   │   │   ├── 🖼️ c10.png
+│   │   │   │   ├── 🖼️ c2.png
+│   │   │   │   ├── 🖼️ c3.png
+│   │   │   │   ├── 🖼️ c4.png
+│   │   │   │   ├── 🖼️ c5.png
+│   │   │   │   ├── 🖼️ c6.png
+│   │   │   │   ├── 🖼️ c7.png
+│   │   │   │   ├── 🖼️ c8.png
+│   │   │   │   └── 🖼️ c9.png
+│   │   │   ├── 📁 PC
+│   │   │   │   ├── 🖼️ pc1.png
+│   │   │   │   ├── 🖼️ pc10.png
+│   │   │   │   ├── 🖼️ pc2.png
+│   │   │   │   ├── 🖼️ pc3.png
+│   │   │   │   ├── 🖼️ pc4.png
+│   │   │   │   ├── 🖼️ pc5.png
+│   │   │   │   ├── 🖼️ pc6.png
+│   │   │   │   ├── 🖼️ pc7.png
+│   │   │   │   ├── 🖼️ pc8.png
+│   │   │   │   └── 🖼️ pc9.png
+│   │   │   ├── 📁 projector
+│   │   │   │   ├── 🖼️ p1.png
+│   │   │   │   ├── 🖼️ p2.png
+│   │   │   │   ├── 🖼️ p3.png
+│   │   │   │   ├── 🖼️ p4.png
+│   │   │   │   ├── 🖼️ p5.png
+│   │   │   │   ├── 🖼️ p6.png
+│   │   │   │   ├── 🖼️ p7.png
+│   │   │   │   ├── 🖼️ p8.png
+│   │   │   │   └── 🖼️ p9.png
+│   │   │   └── 📁 SUN
+│   │   │       ├── 🖼️ s1.png
+│   │   │       ├── 🖼️ s2.png
+│   │   │       ├── 🖼️ s3.png
+│   │   │       ├── 🖼️ s4.png
+│   │   │       ├── 🖼️ s5.png
+│   │   │       ├── 🖼️ s6.png
+│   │   │       ├── 🖼️ s7.png
+│   │   │       ├── 🖼️ s8.png
+│   │   │       └── 🖼️ s9.png
+│   │   ├── 🖼️ about-store.png
+│   │   ├── 🖼️ hero-camera.png
+│   │   ├── 🖼️ hero-pc.png
+│   │   ├── 🖼️ hero-projector.png
+│   │   └── 🖼️ hero-solar.png
+│   ├── 📄 favicon.ico
+│   ├── 📄 logo.svg
+│   ├── 📑 sitemap.xml
+│   └── 🖼️ Untitled.png
+├── 📁 scripts
+│   ├── 📘 check-broken-images.ts
+│   ├── 📄 deploy-checklist.mjs
+│   ├── 📝 DEPLOY.md
+│   └── 📘 seed-supabase.ts
+├── 📁 src
+│   ├── 📁 app
+│   │   ├── 📁 about
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 admin
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 api
+│   │   │   ├── 📁 admin
+│   │   │   │   ├── 📁 ai
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 blog
+│   │   │   │   │   ├── 📁 [slug]
+│   │   │   │   │   │   └── 📘 route.ts
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 content
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 data
+│   │   │   │   ├── 📁 discounts
+│   │   │   │   │   ├── 📁 [id]
+│   │   │   │   │   │   └── 📘 route.ts
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 downloads
+│   │   │   │   │   ├── 📁 [id]
+│   │   │   │   │   │   └── 📘 route.ts
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 health
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 login
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 orders
+│   │   │   │   │   ├── 📁 [id]
+│   │   │   │   │   │   └── 📘 route.ts
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 products
+│   │   │   │   │   ├── 📁 [id]
+│   │   │   │   │   │   └── 📘 route.ts
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 seed
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   ├── 📁 shipping
+│   │   │   │   │   ├── 📁 [id]
+│   │   │   │   │   │   └── 📘 route.ts
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   └── 📁 users
+│   │   │   │       └── 📘 route.ts
+│   │   │   ├── 📁 blog
+│   │   │   │   ├── 📁 [slug]
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 chat
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 contact
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 content
+│   │   │   │   └── 📁 update
+│   │   │   ├── 📁 discounts
+│   │   │   │   ├── 📁 add
+│   │   │   │   └── 📁 delete
+│   │   │   ├── 📁 downloads
+│   │   │   │   ├── 📁 [id]
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 orders
+│   │   │   │   ├── 📁 update-status
+│   │   │   │   │   └── 📘 route.ts
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 products
+│   │   │   │   ├── 📁 add
+│   │   │   │   ├── 📁 delete
+│   │   │   │   ├── 📁 edit
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 search
+│   │   │   │   └── 📘 route.ts
+│   │   │   ├── 📁 user
+│   │   │   │   └── 📁 orders
+│   │   │   │       └── 📘 route.ts
+│   │   │   ├── 📁 users
+│   │   │   │   └── 📁 update
+│   │   │   └── 📘 route.ts
+│   │   ├── 📁 blog
+│   │   │   ├── 📁 [slug]
+│   │   │   │   └── 📄 page.tsx
+│   │   │   ├── 📁 educational
+│   │   │   │   └── 📄 page.tsx
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 cart
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 category
+│   │   │   └── 📁 [id]
+│   │   │       ├── 📄 category-client.tsx
+│   │   │       └── 📄 page.tsx
+│   │   ├── 📁 contact
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 downloads
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 privacy
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 products
+│   │   │   ├── 📁 [slug]
+│   │   │   │   └── 📄 page.tsx
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 terms
+│   │   │   └── 📄 page.tsx
+│   │   ├── 📁 user
+│   │   │   └── 📄 page.tsx
+│   │   ├── 🎨 app.css
+│   │   ├── 📘 firebase-client.ts
+│   │   ├── 🎨 globals.css
+│   │   ├── 📄 layout.tsx
+│   │   ├── 📄 layout.tsx.backup
+│   │   ├── 📄 layout.txt
+│   │   ├── 📄 layout.txt.bak2
+│   │   ├── 📄 not-found.tsx
+│   │   ├── 📄 page.tsx
+│   │   ├── 📘 prayertimes.ts
+│   │   ├── 📘 robots.ts
+│   │   ├── 📄 robots.txt
+│   │   └── 📘 sitemap.ts
+│   ├── 📁 components
+│   │   ├── 📁 __tests__
+│   │   │   ├── 📄 admin-panel.test.tsx
+│   │   │   ├── 📄 blog-image-gallery.test.tsx
+│   │   │   ├── 📄 blog-pages.test.tsx
+│   │   │   ├── 📄 countdown-timer.test.tsx
+│   │   │   ├── 📄 hero-slider.test.tsx
+│   │   │   ├── 📄 layout-seo-color-spacing.test.tsx
+│   │   │   ├── 📄 new-features.test.tsx
+│   │   │   ├── 📄 product-card.test.tsx
+│   │   │   ├── 📄 product-carousel.test.tsx
+│   │   │   ├── 📄 product-filters.test.tsx
+│   │   │   ├── 📄 product-section.test.tsx
+│   │   │   ├── 📄 products-content.test.tsx
+│   │   │   ├── 📄 public-pages.test.tsx
+│   │   │   ├── 📄 regression-concurrency.test.tsx
+│   │   │   └── 📄 search-modal.test.tsx
+│   │   ├── 📁 admin
+│   │   │   ├── 📄 admin-ai.tsx
+│   │   │   ├── 📄 admin-blog.tsx
+│   │   │   ├── 📄 admin-chatbot.tsx
+│   │   │   ├── 📄 admin-content.tsx
+│   │   │   ├── 📄 admin-dashboard.tsx
+│   │   │   ├── 📄 admin-discounts.tsx
+│   │   │   ├── 📄 admin-downloads.tsx
+│   │   │   ├── 📄 admin-orders.tsx
+│   │   │   ├── 📄 admin-price-inquiry.tsx
+│   │   │   ├── 📄 admin-products.tsx
+│   │   │   ├── 📄 admin-shipping.tsx
+│   │   │   └── 📄 admin-users.tsx
+│   │   ├── 📁 fx
+│   │   │   ├── 📄 fx-border-gradient.tsx
+│   │   │   ├── 📄 fx-btn-gradient-slide.tsx
+│   │   │   ├── 📄 fx-btn-perspective.tsx
+│   │   │   └── 📄 fx-text-3d.tsx
+│   │   ├── 📁 seo
+│   │   │   ├── 📄 breadcrumb.tsx
+│   │   │   └── 📄 structured-data.tsx
+│   │   ├── 📁 ui
+│   │   │   ├── 📄 accordion.tsx
+│   │   │   ├── 📄 alert-dialog.tsx
+│   │   │   ├── 📄 alert.tsx
+│   │   │   ├── 📄 aspect-ratio.tsx
+│   │   │   ├── 📄 avatar.tsx
+│   │   │   ├── 📄 badge.tsx
+│   │   │   ├── 📄 breadcrumb.tsx
+│   │   │   ├── 📄 button.tsx
+│   │   │   ├── 📄 calendar.tsx
+│   │   │   ├── 📄 card.tsx
+│   │   │   ├── 📄 carousel.tsx
+│   │   │   ├── 📄 checkbox.tsx
+│   │   │   ├── 📄 dialog.tsx
+│   │   │   ├── 📄 input.tsx
+│   │   │   ├── 📄 label.tsx
+│   │   │   ├── 📄 popover.tsx
+│   │   │   ├── 📄 progress.tsx
+│   │   │   ├── 📄 radio-group.tsx
+│   │   │   ├── 📄 scroll-area.tsx
+│   │   │   ├── 📄 select.tsx
+│   │   │   ├── 📄 separator.tsx
+│   │   │   ├── 📄 sheet.tsx
+│   │   │   ├── 📄 skeleton.tsx
+│   │   │   ├── 📄 slider.tsx
+│   │   │   ├── 📄 sonner.tsx
+│   │   │   ├── 📄 switch.tsx
+│   │   │   ├── 📄 table.tsx
+│   │   │   ├── 📄 tabs.tsx
+│   │   │   ├── 📄 textarea.tsx
+│   │   │   ├── 📄 toast.tsx
+│   │   │   ├── 📄 toaster.tsx
+│   │   │   └── 📄 tooltip.tsx
+│   │   ├── 📄 about-section.tsx
+│   │   ├── 📄 animated-hamburger.tsx
+│   │   ├── 📄 auth-provider.tsx
+│   │   ├── 📄 auto-refresh.tsx
+│   │   ├── 📄 back-button.tsx
+│   │   ├── 📄 back-to-top.tsx
+│   │   ├── 📄 blog-image-gallery.tsx
+│   │   ├── 📄 cart-drawer.tsx
+│   │   ├── 📄 category-showcase.tsx
+│   │   ├── 📄 checkout-modal.tsx
+│   │   ├── 📄 compare-drawer.tsx
+│   │   ├── 📄 countdown-timer.tsx
+│   │   ├── 📄 enamad-badge.tsx
+│   │   ├── 📄 error-boundary.tsx
+│   │   ├── 📄 faq-section.tsx
+│   │   ├── 📄 flash-sale-section.tsx
+│   │   ├── 📄 floating-chat-button.tsx
+│   │   ├── 📄 floating-theme-toggle.tsx
+│   │   ├── 📄 hero-slider.tsx
+│   │   ├── 📄 icon.tsx
+│   │   ├── 📄 language-switcher.tsx
+│   │   ├── 📄 live-viewers-badge.tsx
+│   │   ├── 📄 mega-menu.tsx
+│   │   ├── 📄 mobile-bottom-nav.tsx
+│   │   ├── 📄 mobile-mega-menu.tsx
+│   │   ├── 📄 mobile-nav.tsx
+│   │   ├── 📄 notification-center.tsx
+│   │   ├── 📄 order-tracking-modal.tsx
+│   │   ├── 📄 otp-login-modal.tsx
+│   │   ├── 📄 product-card.tsx
+│   │   ├── 📄 product-carousel.tsx
+│   │   ├── 📄 product-countdown.tsx
+│   │   ├── 📄 product-detail-modal.tsx
+│   │   ├── 📄 product-filters.tsx
+│   │   ├── 📄 product-section.tsx
+│   │   ├── 📄 product-share.tsx
+│   │   ├── 📄 product-visual.tsx
+│   │   ├── 📄 products-content.tsx
+│   │   ├── 📄 scroll-progress.tsx
+│   │   ├── 📄 scroll-reveal.tsx
+│   │   ├── 📄 search-modal.tsx
+│   │   ├── 📄 services-section.tsx
+│   │   ├── 📄 site-chrome.tsx
+│   │   ├── 📄 site-footer.tsx
+│   │   ├── 📄 site-header.tsx
+│   │   ├── 📄 site-header.tsx.backup
+│   │   ├── 📄 site-header.tsx.backup2
+│   │   ├── 📄 site-header.tsx.backup3
+│   │   ├── 📄 site-header.txt
+│   │   ├── 📄 site-header.txt.bak
+│   │   ├── 📄 social-proof.tsx
+│   │   ├── 📄 stock-bar.tsx
+│   │   ├── 📄 theme-color-picker.tsx
+│   │   ├── 📄 theme-provider.tsx
+│   │   ├── 📄 trust-badges.tsx
+│   │   ├── 📄 wishlist-drawer.tsx
+│   │   └── 📄 zarinpal-graphql-demo.tsx
+│   ├── 📁 data
+│   │   ├── 📘 blog.ts
+│   │   ├── 📘 downloads.ts
+│   │   ├── 📘 orders.ts
+│   │   ├── 📘 products.ts
+│   │   └── 📘 site-data.ts
+│   ├── 📁 hooks
+│   │   ├── 📘 use-count-up.ts
+│   │   ├── 📘 use-lazy-load.ts
+│   │   ├── 📘 use-mobile.ts
+│   │   └── 📘 use-toast.ts
+│   ├── 📁 lib
+│   │   ├── 📁 supabase
+│   │   │   ├── 📘 admin.ts
+│   │   │   ├── 📘 client.ts
+│   │   │   ├── 📘 mappers.ts
+│   │   │   ├── 📘 middleware.ts
+│   │   │   └── 📘 server.ts
+│   │   ├── 📘 admin-types.ts
+│   │   ├── 📘 blog-utils.ts
+│   │   ├── 📘 db.ts
+│   │   ├── 📘 rate-limit.ts
+│   │   ├── 📘 rbac.ts
+│   │   ├── 📘 types.ts
+│   │   └── 📘 utils.ts
+│   ├── 📁 messages
+│   │   ├── 📋 en.json
+│   │   └── 📋 fa.json
+│   ├── 📁 store
+│   │   ├── 📘 cart-store.ts
+│   │   ├── 📘 compare-store.ts
+│   │   ├── 📘 notification-store.ts
+│   │   ├── 📘 recently-viewed-store.ts
+│   │   ├── 📘 theme-color-store.ts
+│   │   ├── 📘 ui-store.ts
+│   │   ├── 📘 user-store.ts
+│   │   └── 📘 wishlist-store.ts
+│   ├── 📁 test
+│   │   └── 📁 helpers
+│   │       ├── 📄 render.tsx
+│   │       └── 📘 testData.ts
+│   ├── 🌐 app.html
+│   ├── 📘 i18n.ts
+│   ├── 🌐 index.html
+│   ├── 📘 proxy.ts
+│   └── 🎨 styles.css
+├── 📁 supabase
+│   ├── 📁 .temp
+│   │   ├── 📁 pgdelta
+│   │   │   └── 📄 pgdelta-target-ca.crt
+│   │   ├── 📄 cli-latest
+│   │   ├── 📄 gotrue-version
+│   │   ├── 📋 linked-project.json
+│   │   ├── 📄 pooler-url
+│   │   ├── 📄 postgres-version
+│   │   ├── 📄 project-ref
+│   │   ├── 📄 rest-version
+│   │   ├── 📄 storage-migration
+│   │   └── 📄 storage-version
+│   ├── 📁 migrations
+│   │   ├── 🗃️ 20260701100000_create_products.sql
+│   │   ├── 🗃️ 20260701120000_fix_products_id_type.sql
+│   │   ├── 🗃️ 20260701130000_add_description.sql
+│   │   ├── 🗃️ 20260701140000_add_cost_price.sql
+│   │   ├── 🗃️ 20260703140000_add_flash_sale.sql
+│   │   ├── 🗃️ 20260704000000_create_blogs.sql
+│   │   ├── 🗃️ 20260704010000_create_site_content.sql
+│   │   ├── 🗃️ 20260704020000_create_orders.sql
+│   │   ├── 🗃️ 20260704100000_create_discounts.sql
+│   │   └── 🗃️ 20260704110000_create_shipping_methods.sql
+│   ├── 📄 .gitignore
+│   └── 📄 config.toml
+├── 📁 tests
+│   └── 📁 e2e
+│       └── 📘 site.spec.ts
+├── 📄 .env
+├── 📄 .env.example
+├── 📄 .env.local
+├── 📄 .gitignore
+├── 📋 .postcssrc.json
+├── 📘 .verify.ts
+├── 📝 AGENTS.md
+├── 📋 analysis-report.json
+├── 📋 analysis-result.json
+├── 📋 angular.json
+├── 📄 bun.lock
+├── 📄 Caddyfile
+├── 📜 check-broken-images.js
+├── 📋 components.json
+├── 📄 Create
+├── 📄 dev.log
+├── 📜 eslint.config.js
+├── 📄 eslint.config.mjs
+├── 📋 final-report.json
+├── 📋 firebase-applet-config.json
+├── 📋 firebase-blueprint.json
+├── 📄 firestore.rules
+├── 📘 jest.config.ts
+├── 📘 jest.setup.ts
+├── 📄 Link
+├── 📋 metadata.json
+├── 📄 next-copy.mjs
+├── 📘 next-env.d.ts
+├── 📘 next.config.ts
+├── 📋 package-lock.json
+├── 📋 package.json
+├── 📘 playwright.config.ts
+├── 📄 postcss.config.mjs
+├── 📄 Run
+├── 📄 server-test.log
+├── 📘 tailwind.config.ts
+├── 📄 tmp.txt
+├── 🐍 trree.py
+├── 📋 tsconfig.app.json
+├── 📋 tsconfig.json
+├── 📋 tsconfig.spec.json
+├── 📄 tsconfig.tsbuildinfo
+├── 📘 vitest.config.ts
+├── 📘 vitest.setup.ts
+├── 📄 {console.log('count
+└── 📄 درخت طراحی.txt
+
+============================================================
+📊 آمار: 105 پوشه | 389 فایل
+============================================================

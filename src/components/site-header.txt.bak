@@ -1,0 +1,438 @@
+"use client"
+
+import * as React from "react"
+import Image from "next/image"
+import { useTheme } from "next-themes"
+import {
+  Search,
+  User,
+  Heart,
+  GitCompareArrows,
+  Bell,
+  ShoppingCart,
+  Menu,
+  ChevronDown,
+  Sparkles,
+  PackageSearch,
+  BellRing,
+  Moon,
+  Sun,
+  Phone,
+  MessageCircle,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Icon } from "@/components/icon"
+import { MegaMenu } from "@/components/mega-menu"
+import { MobileNav } from "@/components/mobile-nav"
+import { mainNav, companyInfo } from "@/data/site-data"
+import { cn, toPersianDigits } from "@/lib/utils"
+import { useUIStore } from "@/store/ui-store"
+import { useCartStore } from "@/store/cart-store"
+import { useWishlistStore } from "@/store/wishlist-store"
+import { useCompareStore } from "@/store/compare-store"
+import { useNotificationStore } from "@/store/notification-store"
+import { usePriceAlertStore } from "@/store/price-alert-store"
+import { LanguageSwitcher } from "@/components/language-switcher"
+import type { CategoryId } from "@/lib/types"
+
+interface ActionButtonProps {
+  icon: React.ReactNode
+  label: string
+  count?: number
+  onClick: () => void
+  highlight?: boolean
+  className?: string
+}
+
+function ActionButton({
+  icon,
+  label,
+  count,
+  onClick,
+  highlight,
+  className,
+}: ActionButtonProps) {
+  // Build an accessible label that announces the badge count to screen readers,
+  // e.g. "سبد خرید، ۳ کالا". Falls back to the plain label when count is 0/none.
+  const accessibleLabel =
+    count !== undefined && count > 0
+      ? `${label}، ${toPersianDigits(count)} کالا`
+      : label
+  return (
+    <button
+      type="button"
+      aria-label={accessibleLabel}
+      onClick={onClick}
+      className={cn(
+        "relative inline-flex size-10 items-center justify-center rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        highlight
+          ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm"
+          : "text-slate-600 hover:bg-slate-100 hover:text-primary",
+        className,
+      )}
+    >
+      {icon}
+      {count !== undefined && count > 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute -right-1 -top-1 flex min-w-[18px] items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-bold text-white shadow ring-2 ring-white"
+        >
+          {toPersianDigits(count)}
+        </span>
+      )}
+    </button>
+  )
+}
+
+export function SiteHeader() {
+  const [scrolled, setScrolled] = React.useState(false)
+  const [activeMega, setActiveMega] = React.useState<CategoryId | null>(null)
+  const megaTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const { theme, resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
+
+  const currentTheme = (theme === "system" ? resolvedTheme : theme) ?? "light"
+  const isDark = currentTheme === "dark"
+  const toggleTheme = () => setTheme(isDark ? "light" : "dark")
+
+  const {
+    setSearchOpen,
+    setLoginOpen,
+    setCartOpen,
+    setWishlistOpen,
+    setCompareOpen,
+    setActiveCategory,
+    setMobileNavOpen,
+    setOrderTrackingOpen,
+    setPriceAlertsOpen,
+    activeCategory,
+  } = useUIStore()
+
+  const cartCount = useCartStore((s) => s.totalItems())
+  const wishlistCount = useWishlistStore((s) => s.items.length)
+  const compareCount = useCompareStore((s) => s.items.length)
+  const unreadCount = useNotificationStore((s) => s.unreadCount)
+  const toggleNotifications = useNotificationStore((s) => s.toggle)
+  const priceAlertCount = usePriceAlertStore((s) => s.alerts.length)
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // Global keyboard shortcuts:
+  //   "/" → open search (in addition to ⌘K)
+  // Only triggers when not typing in an input/textarea/contenteditable.
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/") return
+      const t = e.target as HTMLElement | null
+      const tag = t?.tagName
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        t?.isContentEditable ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
+      ) {
+        return
+      }
+      e.preventDefault()
+      setSearchOpen(true)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [setSearchOpen])
+
+  const openMega = (cat: CategoryId) => {
+    if (megaTimer.current) clearTimeout(megaTimer.current)
+    setActiveMega(cat)
+  }
+  const closeMegaDelayed = () => {
+    if (megaTimer.current) clearTimeout(megaTimer.current)
+    megaTimer.current = setTimeout(() => setActiveMega(null), 150)
+  }
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    cat?: CategoryId,
+  ) => {
+    e.preventDefault()
+    if (href.startsWith("/")) {
+      window.location.href = href
+      return
+    }
+    if (cat) {
+      setActiveCategory(cat)
+      setActiveMega(null)
+    }
+    if (typeof window !== "undefined") {
+      const id = href.replace("#", "")
+      const el = document.getElementById(id)
+      el?.scrollIntoView({ behavior: "smooth" })
+    }
+  }
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }
+
+  return (
+    <>
+      {/* Skip to main content — visually hidden, visible on keyboard focus */}
+      <a
+        href="#home"
+        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary/40"
+      >
+        پرش به محتوای اصلی
+      </a>
+      <header
+className={cn(
+           "sticky top-0 z-50 w-full transition-all duration-300",
+           scrolled
+             ? "bg-background/85 shadow-md backdrop-blur-md ring-1 ring-primary/10"
+             : "bg-background/95 backdrop-blur-sm",
+         )}
+         dir="rtl"
+      >
+        <div className="mx-auto max-w-7xl px-3 sm:px-6">
+          {/* Top row */}
+          <div
+            className={cn(
+              "flex items-center justify-between gap-3 transition-all duration-300",
+              scrolled ? "h-14" : "h-16 sm:h-20",
+            )}
+          >
+            {/* RIGHT (logo) */}
+            <a
+              href="/"
+              aria-label="ایران افق — صفحه اصلی"
+              className="flex shrink-0 items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-xl"
+            >
+              <div className="relative size-10 sm:size-11">
+                <Image
+                  src="/images/logo/logo_transparent_circle.png"
+                  alt="ایران افق"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="hidden sm:block">
+                <p className="text-base font-extrabold leading-none text-slate-900">
+                  ایران افق
+                </p>
+                <p className="mt-1 text-[10px] font-medium text-slate-500">
+                  {companyInfo.slogan}
+                </p>
+              </div>
+            </a>
+
+            {/* CENTER (search trigger) */}
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="group flex h-10 flex-1 basis-0 w-1/2 items-center gap-2 rounded-full border border-slate-200 bg-gradient-to-l from-emerald-500 to-teal-500 px-4 text-right text-sm text-slate-400 transition-all shadow-sm hover:shadow-md hover:border-primary/40 hover:bg-white hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 sm:h-11 drop-shadow-[0_0_8px_rgb(16,185,129)] drop-shadow-[0_0_8px_rgb(20,184,166)]"
+              aria-label="جستجو"
+            >
+              <Search className="size-4 text-slate-400 transition-colors group-hover:text-primary" />
+              <span className="truncate">جستجوی محصول، برند...</span>
+              <span className="mr-auto hidden rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 sm:inline-flex">
+                ⌘ K
+              </span>
+            </button>
+
+            {/* LEFT (action icons) */}
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+              <ActionButton
+                icon={<User className="size-5" />}
+                label="ورود / ثبت‌نام"
+                onClick={() => setLoginOpen(true)}
+                className="hidden sm:inline-flex"
+              />
+              <ActionButton
+                icon={<Heart className="size-5" />}
+                label="علاقه‌مندی‌ها"
+                count={wishlistCount}
+                onClick={() => setWishlistOpen(true)}
+              />
+              <ActionButton
+                icon={<GitCompareArrows className="size-5" />}
+                label="مقایسه"
+                count={compareCount}
+                onClick={() => setCompareOpen(true)}
+                className="hidden sm:inline-flex"
+              />
+              <ActionButton
+                icon={<PackageSearch className="size-5" />}
+                label="پیگیری سفارش"
+                onClick={() => setOrderTrackingOpen(true)}
+                className="hidden md:inline-flex"
+              />
+              <ActionButton
+                icon={<BellRing className="size-5" />}
+                label="هشدار قیمت"
+                count={priceAlertCount}
+                onClick={() => setPriceAlertsOpen(true)}
+                className="hidden md:inline-flex"
+              />
+              <ActionButton
+                icon={<Bell className="size-5" />}
+                label="اعلان‌ها"
+                count={unreadCount}
+                onClick={() => toggleNotifications()}
+              />
+              <a
+                href={`tel:${companyInfo.phones[0].replace(/[^\d]/g, "")}`}
+                aria-label={`تماس با ${companyInfo.phones[0]}`}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-emerald-600 px-3.5 text-sm font-bold text-white transition-all hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                <Phone className="size-4" />
+                <span className="hidden sm:inline">{companyInfo.phones[0]}</span>
+              </a>
+              <a
+                href={`https://wa.me/${companyInfo.social.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="پشتیبانی واتساپ"
+                className="inline-flex size-10 items-center justify-center rounded-full bg-green-500 text-white transition-all hover:bg-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                <MessageCircle className="size-5" />
+              </a>
+<button
+                 type="button"
+                 aria-label={isDark ? "حالت روشن" : "حالت تاریک"}
+                 onClick={toggleTheme}
+                 className="relative inline-flex size-10 items-center justify-center rounded-full text-slate-600 transition-all duration-500 hover:bg-slate-100 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:text-slate-300 dark:hover:bg-slate-800"
+               >
+                 {!mounted ? (
+                   <Moon className="size-5" />
+                 ) : (
+                   <>
+                     <Sun
+                       className={cn(
+                         "absolute size-5 transition-all duration-500",
+                         isDark
+                           ? "rotate-0 scale-100 opacity-100"
+                           : "-rotate-90 scale-0 opacity-0",
+                       )}
+                     />
+                     <Moon
+                       className={cn(
+                         "absolute size-5 transition-all duration-500",
+                         isDark
+                           ? "rotate-90 scale-0 opacity-0"
+                           : "rotate-0 scale-100 opacity-100",
+                       )}
+                     />
+                   </>
+                 )}
+               </button>
+               <div className="hidden sm:block">
+                 <LanguageSwitcher />
+               </div>
+              <ActionButton
+                icon={<ShoppingCart className="size-5" />}
+                label="سبد خرید"
+                count={cartCount}
+                onClick={() => setCartOpen(true)}
+                highlight
+              />
+              <button
+                type="button"
+                aria-label="منو"
+                onClick={() => setMobileNavOpen(true)}
+                className="ml-0.5 inline-flex size-10 items-center justify-center rounded-full text-slate-600 transition-all hover:bg-slate-100 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 lg:hidden"
+              >
+                <Menu className="size-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Bottom nav row (desktop only) */}
+          <nav
+            role="navigation"
+            aria-label="ناوبری اصلی"
+            className="hidden h-12 items-center justify-between border-t border-slate-100 lg:flex"
+          >
+            <ul className="flex items-center gap-1">
+              {mainNav.map(link) => {
+                const isCategory = !!link.category
+                // Mark the nav item whose category matches the active product
+                // filter as the current page (for screen readers).
+                const isCurrent =
+                  !!link.category && link.category === activeCategory
+                return (
+                  <li
+                    key={link.label}
+                    className="relative"
+                    onMouseEnter={() =>
+                      link.category && openMega(link.category)
+                    }
+                    onMouseLeave={closeMegaDelayed}
+                  >
+                    <a
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href, link.category)}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                        isCurrent
+                          ? "text-primary"
+                          : isCategory
+                            ? "text-slate-700 hover:bg-slate-50 hover:text-primary"
+                            : "text-slate-600 hover:text-primary",
+                      )}
+                    >
+                      {link.label}
+                      {isCategory && (
+                        <ChevronDown
+                          className={cn(
+                            "size-3.5 text-slate-400 transition-transform",
+                            activeMega === link.category && "rotate-180",
+                          )}
+                        />
+                      )}
+                    </a>
+                    {isCategory && link.category && (
+                      <MegaMenu
+                        category={link.category}
+                        open={activeMega === link.category}
+                        onClose={() => setActiveMega(null)}
+                      />
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+
+            {/* Right-side quick action: discounts */}
+            <a
+              href="#products"
+              onClick={(e) => {
+                e.preventDefault()
+                setActiveCategory("all")
+                const el = document.getElementById("products")
+                el?.scrollIntoView({ behavior: "smooth" })
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-amber-500 to-orange-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition-all hover:shadow-md"
+            >
+              <Icon name="Percent" size={14} />
+              تخفیف‌های ویژه
+            </a>
+          </nav>
+        </div>
+      </header>
+      <MobileNav />
+    </>
+  )
+}
